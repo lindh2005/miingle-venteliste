@@ -706,7 +706,7 @@
       </div>
     </div>
 
-    <footer>© Miingle ApS · CVR&nbsp;41785942<br>Greve&nbsp;Main&nbsp;42, 2670&nbsp;Greve · <a href="privatlivspolitik.html" style="color:inherit">Privatlivspolitik</a> · <a href="vilkaar.html" style="color:inherit">Vilkår</a> · <a href="support.html" style="color:inherit">Support</a></footer>
+    <footer>© Miingle ApS · CVR&nbsp;41785942<br>Greve&nbsp;Main&nbsp;42, 2670&nbsp;Greve · <a href="privatlivspolitik.html" style="color:inherit">Privatlivspolitik</a> · <a href="vilkaar.html" style="color:inherit">Vilkår</a> · <a href="support.html" style="color:inherit">Support</a> · <a href="cookiepolitik.html" style="color:inherit" onclick="if(window.cookieIndstillinger){event.preventDefault();cookieIndstillinger()}">Cookies</a></footer>
   </div>
 
   <script>
@@ -857,6 +857,7 @@
           return res.json().catch(function () { return {}; });
         })
         .then(function (json) {
+          if (window.miingleLead) window.miingleLead();   // Meta-hændelse "Lead" – kun hvis man har accepteret cookies
           visMelding('Næsten færdig! 📩 Husk at bekræfte din email: Tjek din indbakke og klik på "Bekræft min email" — først da er din plads på ventelisten sikret, og du kan deltage i lodtrækningen. Kan du ikke finde mailen, så kig i spam eller reklamer.', 'success');
           skjulFormular();
           if (json && json.referral_link) {
@@ -1088,5 +1089,6 @@ w.addEventListener('pointerenter',function(){over=true;opdater()});
 w.addEventListener('pointerleave',function(){over=false;opdater()});
 if(m&&window.MutationObserver)new MutationObserver(opdater).observe(m,{attributes:true,attributeFilter:['class']});})();
 </script>
+<script src="samtykke.js" defer></script>
 </body>
 </html>
