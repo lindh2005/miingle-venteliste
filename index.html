@@ -609,9 +609,9 @@
       </div>
 
       <div class="gave-punkter">
-        <div class="gave-punkt">👥&nbsp; <span><b>Hvem kan deltage:</b> Alle, der står på ventelisten med bekræftet email, og som efter lanceringen har et aktivt Miingle Plus-abonnement – også i den gratis prøveperiode – og har trykket "Deltag i lodtrækningen" i appen inden fristen. Man skal være fyldt 18 år.</span></div>
+        <div class="gave-punkt">👥&nbsp; <span><b>Hvem kan deltage:</b> Alle, der står på ventelisten, og som efter lanceringen har et aktivt Miingle Plus-abonnement – også i den gratis prøveperiode – og har trykket "Deltag i lodtrækningen" i appen inden fristen. Man skal være fyldt 18 år.</span></div>
         <div class="gave-punkt">💳&nbsp; <span><b>Abonnement og pris:</b> Miingle Plus koster 69 kr./md., 349 kr. for 6 måneder eller 599 kr. for 12 måneder – samme pris for alle, uanset om man deltager eller ej. Der betales ikke ekstra for at deltage; lodtrækningen er en ekstra medlemsfordel, ikke en del af abonnementets pris. Mindste køb er én måned (69 kr.), og abonnementet kan opsiges til periodens udløb.</span></div>
-        <div class="gave-punkt">⏳&nbsp; <span><b>Frist:</b> Du skal stå på ventelisten med bekræftet email senest dagen før lanceringen (vi forventer at lancere 1. februar 2027). Herefter har du 14 dage – til og med 14. februar 2027 – til at trykke "Deltag" i appen.</span></div>
+        <div class="gave-punkt">⏳&nbsp; <span><b>Frist:</b> Du skal stå på ventelisten senest dagen før lanceringen (vi forventer at lancere 1. februar 2027). Herefter har du 14 dage – til og med 14. februar 2027 – til at trykke "Deltag" i appen.</span></div>
         <div class="gave-punkt">📅&nbsp; <span><b>Hvornår trækkes der lod:</b> Senest 2 uger efter lanceringen (forventet senest 15. februar 2027).</span></div>
         <div class="gave-punkt">🎲&nbsp; <span><b>Sådan trækkes vinderne:</b> Ved tilfældig lodtrækning blandt alle, der har trykket "Deltag" og har et aktivt Plus-abonnement på lodtrækningsdagen (betalt eller i prøveperioden). Alle har ét lod – deltagelse er frivillig og kræver dit aktive ja i appen.</span></div>
         <div class="gave-punkt">🎯&nbsp; <span><b>Én præmie pr. person:</b> Præmierne og deres værdi står ovenfor. Man kan højst vinde én præmie.</span></div>
@@ -792,11 +792,10 @@
       meldingBoks.className = 'melding vis ' + type;
     }
 
-    // Man er med i lodtrækningen, når emailen er bekræftet. Ét lod pr. person (ingen ekstra lodder for venner).
-    function visLodderBadge(antal, afventer, bekraeftet) {
-      var tekst = bekraeftet === false
-        ? '✉️ Bekræft din email for at kunne deltage'
-        : '🎟️ Du er på ventelisten – deltag i lodtrækningen i appen efter lanceringen';
+    // Ingen bekræftelsesmail længere (12/12-2026): man er på ventelisten, så snart man har tilmeldt sig.
+    // Ét lod pr. person (ingen ekstra lodder for venner) – man deltager selv med "Deltag" i appen efter lanceringen.
+    function visLodderBadge() {
+      var tekst = '🎟️ Du er på ventelisten – deltag i lodtrækningen i appen efter lanceringen';
       lodderBadge.textContent = tekst;
       lodderBadge.hidden = false;
     }
@@ -821,18 +820,18 @@
         .then(function (data) {
           if (!data) return;
           delLink = data.referral_link;
-          visLodderBadge(data.lodder, data.venner_afventer || 0, data.bekraeftet);
+          visLodderBadge();
         })
         .catch(function () {});
     }
 
     if (bekraeftToken) {
-      // Klik på "Bekræft min email" i velkomstmailen
+      // Gamle bekræftelseslinks fra mails sendt før 12/12-2026 virker stadig
       fetch(FN + 'venteliste-landingsside-bekraeft?token=' + encodeURIComponent(bekraeftToken))
         .then(function (res) { return res.json().then(function (d) { return { ok: res.ok, d: d }; }); })
         .then(function (svar) {
           if (!svar.ok) { visMelding('Linket virker ikke længere. Skriv dig op igen med samme email, så sender vi et nyt.', 'fejl'); return; }
-          visMelding(svar.d.allerede_bekraeftet ? 'Din email var allerede bekræftet — du kan deltage i lodtrækningen, når appen lancerer 🎟️' : 'Tak! Din email er bekræftet — du kan deltage i lodtrækningen, når appen lancerer 🎟️', 'success');
+          visMelding('Du er på ventelisten 🎉 Du kan deltage i lodtrækningen i appen, når vi lancerer 🎟️', 'success');
           skjulFormular();
           if (svar.d.mine_token) {
             history.replaceState(null, '', window.location.pathname + '?mine=' + svar.d.mine_token);
@@ -869,7 +868,7 @@
         })
         .then(function (json) {
           if (window.miingleLead) window.miingleLead();   // Meta-hændelse "Lead" – kun hvis man har accepteret cookies
-          visMelding('Næsten færdig! 📩 Husk at bekræfte din email: Tjek din indbakke og klik på "Bekræft min email" — først da er din plads på ventelisten sikret, og du kan deltage i lodtrækningen. Kan du ikke finde mailen, så kig i spam eller reklamer.', 'success');
+          visMelding('Du er på ventelisten! 🎉 Vi har sendt dig en velkomstmail, og når vi lancerer 1. februar 2027, får du din kode til 29 kr./md. de 3 første måneder.', 'success');
           skjulFormular();
           if (json && json.referral_link) {
             delLink = json.referral_link;
