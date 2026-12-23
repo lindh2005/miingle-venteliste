@@ -63,6 +63,16 @@
   .brand { display: flex; align-items: center; gap: 10px; }
   .brand img { display: block; flex-shrink: 0; }
   .logo { font-family: 'Playfair Display', serif; font-size: 22px; letter-spacing: 0.3px; }
+  /* Sprogskift (Oliver 23/12-2026): flag-knap øverst – 🇬🇧 English på den danske side, 🇩🇰 Dansk på den engelske */
+  .top-hojre { display: flex; align-items: center; gap: 10px; }
+  .sprog-skift { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 600; color: var(--brand-dark);
+    text-decoration: none; padding: 6px 10px; border-radius: 20px; border: 1px solid var(--border); background: var(--card); }
+  .sprog-skift:hover { background: var(--surface); }
+  .sprog-skift svg { width: 20px; height: 14px; border-radius: 2px; display: block; box-shadow: 0 0 0 1px rgba(0,0,0,.08); }
+  @media (max-width: 460px) {   /* små telefoner: logo + sprogknap på én linje; "Kommer snart" står alligevel lige under som lanceringsdato */
+    header .badge { display: none; }
+    .sprog-skift { font-size: 12px; padding: 5px 9px; gap: 6px; }
+  }
   .badge {
     font-size: 11px;
     font-weight: 700;
@@ -484,7 +494,7 @@
       <div class="brand">
         <img src="logo-vandret.png" height="32" alt="Miingle" style="display:block;height:32px;width:auto;position:relative;top:1px">
       </div>
-      <div class="badge" id="badge">Coming soon</div>
+      <div class="top-hojre"><a class="sprog-skift" id="sprog-skift" href="/" hreflang="da" lang="da"><svg viewBox="0 0 37 28" aria-hidden="true"><path d="M0,0h37v28H0z" fill="#C8102E"/><path d="M12,0h4v28h-4zM0,12h37v4H0z" fill="#fff"/></svg>Dansk</a><div class="badge" id="badge">Coming soon</div></div>
     </header>
 
     <div class="lancerer-dato" id="lancerer-dato">Launching 1 February 2027</div>
@@ -724,7 +734,7 @@
       </div>
     </div>
 
-    <footer>© Miingle ApS · CVR&nbsp;41785942<br>Greve&nbsp;Main&nbsp;42, 2670&nbsp;Greve · <a href="privacy-policy.html" style="color:inherit">Privacy policy</a> · <a href="terms.html" style="color:inherit">Terms</a> · <a href="support-en.html" style="color:inherit">Support</a> · <a href="/" style="color:inherit" lang="da">Dansk</a> · <a href="cookiepolitik.html" style="color:inherit" onclick="if(window.cookieIndstillinger){event.preventDefault();cookieIndstillinger()}">Cookies</a></footer>
+    <footer>© Miingle ApS · CVR&nbsp;41785942<br>Greve&nbsp;Main&nbsp;42, 2670&nbsp;Greve · <a href="privacy-policy.html" style="color:inherit">Privacy policy</a> · <a href="terms.html" style="color:inherit">Terms</a> · <a href="support-en.html" style="color:inherit">Support</a> · <a href="cookiepolitik.html" style="color:inherit" onclick="if(window.cookieIndstillinger){event.preventDefault();cookieIndstillinger()}">Cookies</a></footer>
   </div>
 
   <script>
@@ -812,6 +822,14 @@
       document.getElementById('del-besked').classList.add('vis');
     }
     var FN = 'https://uvnxbxawydlarjdpubww.supabase.co/functions/v1/';
+    // Sprogskift: kampagnekode (?k=) og henvisning (?ref=) følger med, så kilden stadig tælles rigtigt
+    (function () {
+      var a = document.getElementById('sprog-skift'); if (!a) return;
+      var q = new URLSearchParams(location.search), ud = new URLSearchParams();
+      ['k', 'ref'].forEach(function (n) { if (q.get(n)) ud.set(n, q.get(n)); });
+      if (ud.toString()) a.href = a.getAttribute('href') + '?' + ud.toString();
+    })();
+
 
     // ── Henvisninger (?ref=) og eget lodder-tjek (?mine=) via URL ──────────
     var urlParams = new URLSearchParams(window.location.search);
