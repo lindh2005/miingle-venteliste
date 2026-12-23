@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<base href="/">
+<link rel="alternate" hreflang="da" href="https://venteliste.miingle.dk/">
+<link rel="alternate" hreflang="en" href="https://venteliste.miingle.dk/en/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Miingle — Coming soon</title>
+<meta name="description" content="Miingle — the community for parents in Copenhagen is on its way. Join the waiting list and be the first to know when we launch.">
+<!-- Delingsbillede til Facebook/Instagram/Messenger (ellers tager Facebook første logo på siden) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Miingle">
+<meta property="og:url" content="https://venteliste.miingle.dk/en/">
+<meta property="og:title" content="Miingle – a community for parents in Copenhagen">
+<meta property="og:description" content="Walks, expert talks and groups with parents near you. We launch on 1 February 2027 – join the waiting list.">
+<meta property="og:image" content="https://venteliste.miingle.dk/deling.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="fonts/playfair.css">
+<style>
+  :root {
+    /* Miingles farvetema "Havre & espresso" — samme tokens som appen (constants/tema.ts) */
+    --background: #F6F0E6;  /* havre — siden */
+    --card: #FFFFFF;        /* kort er altid hvide */
+    --surface: #EBE1D2;     /* felter, chips, inputs */
+    --border: #DCCFBB;      /* kanter og skillelinjer */
+    --sand: #CBB79A;        /* billedfelter, bannere, pladsholdere — ALDRIG hvid tekst ovenpå */
+    --brand: #2A211B;       /* espresso — knapper og udfyldte elementer */
+    --brand-pressed: #413229; /* trykket knap */
+    --brand-dark: #2A211B;  /* trykket knap og links */
+    --text: #2A211B;        /* overskrifter og brødtekst */
+    --text-muted: #6E6052;  /* hjælpetekst */
+    --success: #4E6B55;
+    --warning: #7F6029;
+    --info: #4A6075;
+    --error: #9B4A3F;
+    /* RGB-udgaver til gennemsigtige toner: rgba(var(--brand-rgb), 0.1) */
+    --brand-rgb: 42, 33, 27;
+    --success-rgb: 78, 107, 85;
+    --error-rgb: 155, 74, 63;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--background);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; /* systemskrift = samme som appen */
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+  }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 32px 24px 80px; }
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 40px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand img { display: block; flex-shrink: 0; }
+  .logo { font-family: 'Playfair Display', serif; font-size: 22px; letter-spacing: 0.3px; }
+  .badge {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--brand-dark);
+    background: var(--surface);
+    padding: 6px 12px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+  .lancerer-dato {
+    text-align: center;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    color: var(--text-muted);
+    padding-top: 16px;
+  }
+  .countdown {
+    display: flex;
+    justify-content: center;
+    gap: clamp(12px, 4vw, 28px);
+    padding: 10px 0 40px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 40px;
+    animation: fadeUp 0.6s ease-out;
+  }
+  .countdown div { text-align: center; }
+  .countdown .num {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(26px, 7vw, 40px);
+    line-height: 1;
+  }
+  .countdown .unit {
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-top: 6px;
+    display: block;
+  }
+  .kicker {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--brand);
+    margin-bottom: 14px;
+  }
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+    font-size: clamp(27px, 6vw, 40px);  /* Playfair er bredere — undgå enlig "dig" på mobil */
+    line-height: 1.18;
+    margin-bottom: 20px;
+    animation: fadeUp 0.6s ease-out 0.1s both;
+  }
+  h1 .accent { color: var(--brand); font-style: italic; }
+  p.lead {
+    font-size: 16px;
+    line-height: 1.65;
+    color: var(--text);
+    opacity: 0.85;
+    margin-bottom: 28px;
+    max-width: 520px;
+    animation: fadeUp 0.6s ease-out 0.15s both;
+  }
+  .social-proof[hidden] { display: none; }
+  .social-proof {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 28px;
+    font-size: 13.5px;
+    color: var(--text-muted);
+  }
+  .social-proof .dots { display: flex; }
+  .social-proof .dots span {
+    width: 26px; height: 26px; border-radius: 50%;
+    background: var(--surface); border: 2px solid var(--background);
+    margin-left: -8px; display: inline-block;
+  }
+  .social-proof .dots span:first-child { margin-left: 0; }
+
+
+  .partnere { margin-top: 56px; }
+  .partnere .label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-align: center;
+    margin-bottom: 16px;
+  }
+  .partner-track-wrap {
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 36px, #000 calc(100% - 36px), transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0, #000 36px, #000 calc(100% - 36px), transparent 100%);
+  }
+  /* Ingen gap/padding på selve båndet: hvert element har sin egen afstand (margin-right),
+     så det andet sæt starter præcis ved 50% og loopet ikke springer. */
+  .partner-track {
+    display: flex;
+    align-items: center;
+    width: max-content;
+    animation: partner-scroll 70s linear infinite;
+    will-change: transform;
+  }
+  .partner-track > * { margin-right: 10px; }
+  @keyframes partner-scroll {
+    from { transform: translate3d(0, 0, 0); }
+    to { transform: translate3d(-50%, 0, 0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .partner-track { animation: none; }
+  }
+  .partner-chip {
+    background: var(--card);
+    border-radius: 10px;
+    padding: 8px 14px;
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    box-shadow: 0 2px 8px rgba(var(--brand-rgb), 0.10);
+  }
+  .partner-chip img { display: block; }
+  .partner-chip-tekst {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-muted);
+    padding: 8px 18px;
+  }
+
+  .gaver {
+    position: relative;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px 24px;
+    margin-top: 28px;
+  }
+  .lodder-badge[hidden] { display: none; }
+  .lodder-badge {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    background: var(--brand);
+    color: var(--card);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 20px;
+    white-space: nowrap;
+    box-shadow: 0 2px 8px rgba(var(--brand-rgb), 0.25);
+  }
+  .gaver-top { display: flex; flex-direction: column; align-items: center; text-align: center; margin-bottom: 22px; }
+  .gaver-ikon {
+    width: 48px; height: 48px; border-radius: 14px;
+    background: var(--card);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 12px; font-size: 22px;
+  }
+  .gaver-top h3 { font-family: 'Playfair Display', serif; font-weight: 400; font-size: 22px; margin-bottom: 6px; }
+  .gaver-top p { font-size: 13.5px; color: var(--text-muted); max-width: 380px; line-height: 1.55; }
+  .praemier-wrap {
+    overflow: hidden;
+    margin: 0 -24px 22px;
+    padding: 4px 24px;
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 24px, #000 calc(100% - 24px), transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0, #000 24px, #000 calc(100% - 24px), transparent 100%);
+  }
+  .praemier-track {
+    display: flex;
+    align-items: stretch;
+    width: max-content;
+    animation: praemier-scroll 59s linear infinite;
+    will-change: transform;
+  }
+  .praemier-track > * { margin-right: 10px; }
+  @keyframes praemier-scroll {
+    from { transform: translate3d(0, 0, 0); }
+    to { transform: translate3d(-50%, 0, 0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .praemier-track { animation: none; }
+  }
+  .praemie {
+    display: flex; flex-direction: column; gap: 8px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 14px;
+    flex-shrink: 0;
+    width: 148px;
+  }
+  .praemie-logo {
+    background: var(--card);
+    border-radius: 8px;
+    padding: 5px 9px;
+    align-self: flex-start;
+    display: flex;
+    align-items: center;
+  }
+  .praemie-logo-tekst {
+    background: transparent;
+    padding: 5px 0;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+  .praemie-tekst { font-size: 12.5px; color: var(--text); line-height: 1.4; }
+  .gave-punkter { display: flex; flex-direction: column; gap: 13px; margin-bottom: 18px; }
+  .gave-punkt { display: flex; gap: 11px; align-items: flex-start; font-size: 13.5px; line-height: 1.5; color: var(--text-muted); }
+  .gave-punkt b { color: var(--text); }
+  .gdpr-linje { text-align: center; font-size: 11.5px; color: var(--text-muted); font-style: italic; line-height: 1.6; }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    box-shadow: 0 10px 30px rgba(var(--brand-rgb), 0.08);
+    animation: fadeUp 0.6s ease-out 0.2s both;
+  }
+  form { margin-bottom: 4px; }
+  input[type="email"] {
+    width: 100%;
+    padding: 15px 16px;
+    font-size: 15px;
+    font-family: inherit;
+    color: var(--text);
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 14px;
+  }
+  input[type="email"]:focus { outline: 2px solid var(--brand); outline-offset: 1px; }
+  .samtykke {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .samtykke input[type="checkbox"] {
+    margin-top: 3px;
+    width: 18px;
+    height: 18px;
+    accent-color: var(--brand);
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+  .samtykke label {
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--text);
+    opacity: 0.85;
+    cursor: pointer;
+  }
+  .samtykke a { color: var(--brand); text-decoration: underline; }
+  button[type="submit"] {
+    width: 100%;
+    padding: 17px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    color: var(--card);
+    background: var(--brand);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.15s, opacity 0.15s, transform 0.1s;
+  }
+  button[type="submit"]:hover:not(:disabled), button[type="submit"]:active:not(:disabled) { background: var(--brand-pressed); }
+  button[type="submit"]:active:not(:disabled) { transform: scale(0.99); }
+  button[type="submit"]:disabled { opacity: 0.5; cursor: not-allowed; }
+  .download-sektion[hidden] { display: none; }
+  .download-sektion { margin-bottom: 28px; }
+  .download-knap {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    text-align: center;
+    padding: 17px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    color: var(--card);
+    background: var(--brand);
+    border-radius: 10px;
+    text-decoration: none;
+    transition: background 0.15s, transform 0.1s;
+  }
+  .download-knap:hover, .download-knap:active { background: var(--brand-pressed); }
+  .download-knap:active { transform: scale(0.99); }
+  .trust-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-size: 12.5px;
+    color: var(--text-muted);
+    margin-top: 14px;
+  }
+  .melding {
+    padding: 16px 18px;
+    border-radius: 10px;
+    font-size: 14.5px;
+    line-height: 1.5;
+    margin-bottom: 16px;
+    display: none;
+  }
+  .melding.vis { display: block; }
+  .melding.success { background: var(--card); border: 1px solid var(--success); color: var(--success); }
+  .melding.fejl { background: var(--card); border: 1px solid var(--error); color: var(--error); }
+  .del-besked {
+    display: none;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+  }
+  .del-besked.vis { display: block; }
+  .del-besked p { font-size: 13.5px; color: var(--text-muted); margin-bottom: 10px; }
+  .del-knap {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    border: 1.5px solid var(--border);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    padding: 10px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: border-color 0.15s;
+  }
+  .del-knap:hover { border-color: var(--brand); }
+
+  .faq { margin-top: 56px; }
+  .faq h2 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+    font-size: 24px;
+    margin-bottom: 20px;
+  }
+  .faq-item {
+    border-bottom: 1px solid var(--border);
+    padding: 16px 0;
+  }
+  .faq-item summary {
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::after {
+    content: '+';
+    font-size: 20px;
+    color: var(--brand);
+    flex-shrink: 0;
+    transition: transform 0.2s;
+  }
+  .faq-item[open] summary::after { transform: rotate(45deg); }
+  .faq-item p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--text-muted);
+    margin-top: 10px;
+    max-width: 520px;
+  }
+
+  footer {
+    text-align: center;
+    font-size: 12.5px;
+    color: var(--text-muted);
+    margin-top: 56px;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @media (max-width: 480px) {
+    header { flex-wrap: wrap; }
+    .card { padding: 22px 18px; }
+  }
+  .praemie-klik { cursor: pointer; }
+  .praemie-klik:hover { border-color: var(--text-muted); }
+  .praemie-se { font-size: 12px; font-weight: 700; color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+  .pm-baggrund { position: fixed; inset: 0; background: rgba(42,33,27,.45); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 50; }
+  .pm-baggrund.aaben { display: flex; }
+  .pm-kort { background: var(--card); border-radius: 18px; max-width: 420px; width: 100%; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,.25); position: relative; }
+  .pm-kort img.pm-billede { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; background: #fff; }
+  .pm-baggrund[hidden] { display: none; }
+  .pm-kort { max-height: calc(100vh - 40px); overflow-y: auto; }
+  .pm-top img { display: block; max-height: 36px; width: auto; }
+  .pm-indhold { padding: 18px 20px 20px; }
+  .pm-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+  .pm-vaerdi { font-size: 12px; font-weight: 700; background: #EBE1D2; border-radius: 99px; padding: 4px 10px; }
+  .pm-titel { font-size: 17px; font-weight: 700; margin: 0 0 8px; color: var(--text); }
+  .pm-tekst { font-size: 13.5px; line-height: 1.55; color: var(--text-muted); margin: 0; }
+  .pm-luk { position: absolute; top: 10px; right: 10px; width: 34px; height: 34px; border-radius: 50%; border: 0; background: rgba(255,255,255,.92); font-size: 18px; cursor: pointer; }
+
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <img src="logo-vandret.png" height="32" alt="Miingle" style="display:block;height:32px;width:auto;position:relative;top:1px">
+      </div>
+      <div class="badge" id="badge">Coming soon</div>
+    </header>
+
+    <div class="lancerer-dato" id="lancerer-dato">Launching 1 February 2027</div>
+    <div class="countdown" id="countdown">
+      <div><span class="num" id="cd-days">–</span><span class="unit">Days</span></div>
+      <div><span class="num" id="cd-hours">–</span><span class="unit">Hours</span></div>
+      <div><span class="num" id="cd-min">–</span><span class="unit">Min</span></div>
+      <div><span class="num" id="cd-sec">–</span><span class="unit">Sec</span></div>
+    </div>
+
+    <div class="kicker" id="kicker" hidden></div>
+    <h1 id="headline"><span class="accent">Miingle</span> with parents near you</h1>
+    <p class="lead" id="lead-tekst">
+      Walks, café visits and talks with experts (in Danish), articles full of good advice — and much more.
+      Meet other parents in your neighbourhood, all in one place. Join the waiting list,
+      and we'll let you know the moment the app launches.
+    </p>
+
+    <div class="download-sektion" id="download-sektion" hidden>
+      <a class="download-knap" id="download-knap" href="#">📱 Download Miingle on the App Store</a>
+    </div>
+
+    <div class="social-proof" id="social-proof" hidden>
+      <div class="dots"><span></span><span></span><span></span></div>
+      <span id="social-proof-tekst"></span>
+    </div>
+
+    <div class="card">
+      <div class="melding" id="melding"></div>
+
+      <form id="venteliste-form" action="https://uvnxbxawydlarjdpubww.supabase.co/functions/v1/venteliste-landingsside-tilmeld" method="post">
+        <input type="email" id="email-input" name="email" placeholder="Your email" aria-label="Email" required>
+        <div class="samtykke">
+          <input type="checkbox" id="samtykke-boks" required aria-label="Consent to receive emails from Miingle about the launch">
+          <label for="samtykke-boks">
+            I consent to receiving emails from Miingle about the launch and accept that
+            my information is processed in accordance with the
+            <a href="privacy-policy.html">privacy policy</a>.
+          </label>
+        </div>
+        <button type="submit" id="submit-knap">Join the waiting list</button>
+      </form>
+
+      <div class="trust-row">Everyone on the waiting list gets a discount code for DKK 29/month for the first 3 months (normally DKK 69), sent on launch day.</div>
+
+      <div class="del-besked" id="del-besked">
+        <p>Do you know another expecting or new parent? Share the link, so you can start together from day one.</p>
+        <button class="del-knap" id="kopier-link-knap" type="button">🔗 Copy link</button>
+      </div>
+    </div>
+
+    <div class="gaver">
+      <div class="lodder-badge" id="lodder-badge" hidden></div>
+      <div class="gaver-top">
+        <div class="gaver-ikon">🎁</div>
+        <h3>Win prizes from our partners</h3>
+        <p>If you're on the waiting list, you can take part in the prize draw when the app launches. The prize draw is an extra perk for Miingle Plus members — if you're on the waiting list and have Plus, you're automatically entered.</p>
+      </div>
+
+      <!-- EKSEMPEL: kun de partnere der faktisk har lagt en gave i puljen står her —
+           IKKE nødvendigvis alle fra "In partnership with" nederst på siden. Rullende
+           strip i stedet for liste/grid: skalerer til vilkårligt antal gaver uden at
+           siden vokser, og ingen gave er "først" eller "sidst" — se samtalen om
+           partner-fairness (alle eller ingen, aldrig "vis mere"-skjul). -->
+      <div class="praemier-wrap">
+        <div class="praemier-track">
+          <div class="praemie praemie-klik" role="button" tabindex="0" data-praemie="dulille" aria-haspopup="dialog"><div class="praemie-logo"><img src="dulille.png" width="58" alt="DuLille" height="18"></div><div class="praemie-tekst">3 × online baby massage course (in Danish) + conversation cards (DKK 549 each)</div><div class="praemie-se">See the prize ›</div></div>
+          <div class="praemie praemie-klik" role="button" tabindex="0" data-praemie="mmsm" aria-haspopup="dialog"><div class="praemie-logo" style="padding:0"><img src="migogminstoremave-vandret.png" width="120" alt="Mig og min store mave" height="42"></div><div class="praemie-tekst">3 × online breastfeeding course, in Danish (DKK 199 each)</div><div class="praemie-se">See the prize ›</div></div>
+          <div class="praemie praemie-klik" role="button" tabindex="0" data-praemie="gaia" aria-haspopup="dialog"><div class="praemie-logo" style="padding:0"><img src="gaiasculpture.png" width="106" alt="Gaiasculpture" height="36"></div><div class="praemie-tekst">1 × sculpture of your choice, without base (DKK&nbsp;2,400&#8288;–&#8288;4,200)</div><div class="praemie-se">See the prize ›</div></div>
+          <div class="praemie praemie-klik" role="button" tabindex="0" data-praemie="caramma" aria-haspopup="dialog"><div class="praemie-logo"><img src="caramma.png" width="90" alt="Caramma" height="13"></div><div class="praemie-tekst">1 × Support Kit baby bottles, 150 + 300 ml (DKK&nbsp;599)</div><div class="praemie-se">See the prize ›</div></div>
+          <div class="praemie praemie-klik" role="button" tabindex="0" data-praemie="luksusbaby" aria-haspopup="dialog"><div class="praemie-logo"><img src="luksusbaby.png" width="90" alt="Luksusbaby" height="22"></div><div class="praemie-tekst">5 × gift cards for Luksusbaby (DKK&nbsp;500 each)</div><div class="praemie-se">See the prize ›</div></div>
+          <div class="praemie praemie-klik" role="button" tabindex="0" data-praemie="hustclaire" aria-haspopup="dialog"><div class="praemie-logo"><img src="hustclaire.png" width="94" alt="Hust &amp; Claire" height="15"></div><div class="praemie-tekst">1 × gift card for Hust &amp; Claire (DKK&nbsp;1,500)</div><div class="praemie-se">See the prize ›</div></div>
+          <div class="praemie praemie-klik" role="button" tabindex="0" data-praemie="flexa" aria-haspopup="dialog"><div class="praemie-logo"><img src="flexa.png" width="70" alt="Flexa" height="26"></div><div class="praemie-tekst">1 × FLEXA WHITE single bed (DKK&nbsp;3,499)</div><div class="praemie-se">See the prize ›</div></div>
+          <div class="praemie praemie-klik" role="button" tabindex="0" data-praemie="carriwell" aria-haspopup="dialog"><div class="praemie-logo"><img src="carriwell.png" width="90" alt="Carriwell" height="18"></div><div class="praemie-tekst">1 × postpartum pack from Carriwell (DKK&nbsp;499.95)</div><div class="praemie-se">See the prize ›</div></div>
+          <div class="praemie praemie-klik" role="button" tabindex="0" data-praemie="thatsmine" aria-haspopup="dialog"><div class="praemie-logo"><img src="thatsmine.png" width="90" alt="That's Mine" height="21"></div><div class="praemie-tekst">3 × gift cards for That's Mine (DKK&nbsp;500 each)</div><div class="praemie-se">See the prize ›</div></div>
+          <div class="praemie praemie-klik" role="button" tabindex="0" data-praemie="tuttelu" aria-haspopup="dialog"><div class="praemie-logo"><img src="tuttelu.png" width="90" alt="Tuttelu" height="28"></div><div class="praemie-tekst">1 × one-month nappy subscription (DKK&nbsp;340)</div><div class="praemie-se">See the prize ›</div></div>
+          <div class="praemie praemie-klik" role="button" tabindex="0" data-praemie="bibs" aria-haspopup="dialog"><div class="praemie-logo"><img src="bibs.png" width="62" alt="BIBS" height="22"></div><div class="praemie-tekst">5 × Try-it Pack from BIBS (DKK&nbsp;155 each)</div><div class="praemie-se">See the prize ›</div></div>
+          <div class="praemie"><div class="praemie-logo"><img src="babysam.png" width="86" alt="BabySam" height="20"></div><div class="praemie-tekst">1 × Maxi-Cosi Mica 360 Plus car seat in Authentic Truffle <span style="white-space:nowrap">(DKK&nbsp;2,999)</span></div></div>
+          <div class="praemie praemie-klik" role="button" tabindex="0" data-praemie="sjaelfuld" aria-haspopup="dialog"><div class="praemie-logo"><img src="sjaelfuld.png" width="96" alt="Sjælfuld" height="24"></div><div class="praemie-tekst">3 × 5 months' access to Sjælfuld Samling, in Danish (DKK&nbsp;495 each)</div><div class="praemie-se">See the prize ›</div></div>
+          <div class="praemie"><div class="praemie-logo"><img src="frisorerne-ll.png" width="96" alt="Frisørerne L &amp; L" height="11"></div><div class="praemie-tekst">1 × children's haircut at Frisørerne L &amp; L <span style="white-space:nowrap">(up to DKK&nbsp;380)</span></div></div>
+          <!-- Dubleret sæt — nødvendigt for sømløs uendelig loop (translateX -50%) -->
+          <div class="praemie praemie-klik" aria-hidden="true" role="button" tabindex="-1" data-praemie="dulille" aria-haspopup="dialog"><div class="praemie-logo"><img src="dulille.png" width="58" alt="" height="18"></div><div class="praemie-tekst">3 × online baby massage course (in Danish) + conversation cards (DKK 549 each)</div><div class="praemie-se">See the prize ›</div></div>
+          <div class="praemie praemie-klik" aria-hidden="true" role="button" tabindex="-1" data-praemie="mmsm" aria-haspopup="dialog"><div class="praemie-logo" style="padding:0"><img src="migogminstoremave-vandret.png" width="120" alt="" height="42"></div><div class="praemie-tekst">3 × online breastfeeding course, in Danish (DKK 199 each)</div><div class="praemie-se">See the prize ›</div></div>
+          <div class="praemie praemie-klik" aria-hidden="true" role="button" tabindex="-1" data-praemie="gaia" aria-haspopup="dialog"><div class="praemie-logo" style="padding:0"><img src="gaiasculpture.png" width="106" alt="" height="36"></div><div class="praemie-tekst">1 × sculpture of your choice, without base (DKK&nbsp;2,400&#8288;–&#8288;4,200)</div><div class="praemie-se">See the prize ›</div></div>
+          <div class="praemie praemie-klik" aria-hidden="true" role="button" tabindex="-1" data-praemie="caramma" aria-haspopup="dialog"><div class="praemie-logo"><img src="caramma.png" width="90" alt="" height="13"></div><div class="praemie-tekst">1 × Support Kit baby bottles, 150 + 300 ml (DKK&nbsp;599)</div><div class="praemie-se">See the prize ›</div></div>
+          <div class="praemie praemie-klik" aria-hidden="true" role="button" tabindex="-1" data-praemie="luksusbaby" aria-haspopup="dialog"><div class="praemie-logo"><img src="luksusbaby.png" width="90" alt="" height="22"></div><div class="praemie-tekst">5 × gift cards for Luksusbaby (DKK&nbsp;500 each)</div><div class="praemie-se">See the prize ›</div></div>
+          <div class="praemie praemie-klik" aria-hidden="true" role="button" tabindex="-1" data-praemie="hustclaire" aria-haspopup="dialog"><div class="praemie-logo"><img src="hustclaire.png" width="94" alt="" height="15"></div><div class="praemie-tekst">1 × gift card for Hust &amp; Claire (DKK&nbsp;1,500)</div><div class="praemie-se">See the prize ›</div></div>
+          <div class="praemie praemie-klik" aria-hidden="true" role="button" tabindex="-1" data-praemie="flexa" aria-haspopup="dialog"><div class="praemie-logo"><img src="flexa.png" width="70" alt="" height="26"></div><div class="praemie-tekst">1 × FLEXA WHITE single bed (DKK&nbsp;3,499)</div><div class="praemie-se">See the prize ›</div></div>
+          <div class="praemie praemie-klik" aria-hidden="true" role="button" tabindex="-1" data-praemie="carriwell" aria-haspopup="dialog"><div class="praemie-logo"><img src="carriwell.png" width="90" alt="" height="18"></div><div class="praemie-tekst">1 × postpartum pack from Carriwell (DKK&nbsp;499.95)</div><div class="praemie-se">See the prize ›</div></div>
+          <div class="praemie praemie-klik" aria-hidden="true" role="button" tabindex="-1" data-praemie="thatsmine" aria-haspopup="dialog"><div class="praemie-logo"><img src="thatsmine.png" width="90" alt="" height="21"></div><div class="praemie-tekst">3 × gift cards for That's Mine (DKK&nbsp;500 each)</div><div class="praemie-se">See the prize ›</div></div>
+          <div class="praemie praemie-klik" aria-hidden="true" role="button" tabindex="-1" data-praemie="tuttelu" aria-haspopup="dialog"><div class="praemie-logo"><img src="tuttelu.png" width="90" alt="" height="28"></div><div class="praemie-tekst">1 × one-month nappy subscription (DKK&nbsp;340)</div><div class="praemie-se">See the prize ›</div></div>
+          <div class="praemie praemie-klik" aria-hidden="true" role="button" tabindex="-1" data-praemie="bibs" aria-haspopup="dialog"><div class="praemie-logo"><img src="bibs.png" width="62" alt="" height="22"></div><div class="praemie-tekst">5 × Try-it Pack from BIBS (DKK&nbsp;155 each)</div><div class="praemie-se">See the prize ›</div></div>
+          <div class="praemie" aria-hidden="true"><div class="praemie-logo"><img src="babysam.png" width="86" alt="" height="20"></div><div class="praemie-tekst">1 × Maxi-Cosi Mica 360 Plus car seat in Authentic Truffle <span style="white-space:nowrap">(DKK&nbsp;2,999)</span></div></div>
+          <div class="praemie praemie-klik" aria-hidden="true" role="button" tabindex="-1" data-praemie="sjaelfuld" aria-haspopup="dialog"><div class="praemie-logo"><img src="sjaelfuld.png" width="96" alt="" height="24"></div><div class="praemie-tekst">3 × 5 months' access to Sjælfuld Samling, in Danish (DKK&nbsp;495 each)</div><div class="praemie-se">See the prize ›</div></div>
+          <div class="praemie" aria-hidden="true"><div class="praemie-logo"><img src="frisorerne-ll.png" width="96" alt="" height="11"></div><div class="praemie-tekst">1 × children's haircut at Frisørerne L &amp; L <span style="white-space:nowrap">(up to DKK&nbsp;380)</span></div></div>
+          <div class="praemie praemie-klik" aria-hidden="true" role="button" tabindex="-1" data-praemie="dulille" aria-haspopup="dialog"><div class="praemie-logo"><img src="dulille.png" width="58" alt="" height="18"></div><div class="praemie-tekst">3 × online baby massage course (in Danish) + conversation cards (DKK 549 each)</div><div class="praemie-se">See the prize ›</div></div>
+          <div class="praemie praemie-klik" aria-hidden="true" role="button" tabindex="-1" data-praemie="mmsm" aria-haspopup="dialog"><div class="praemie-logo" style="padding:0"><img src="migogminstoremave-vandret.png" width="120" alt="" height="42"></div><div class="praemie-tekst">3 × online breastfeeding course, in Danish (DKK 199 each)</div><div class="praemie-se">See the prize ›</div></div>
+          <div class="praemie praemie-klik" aria-hidden="true" role="button" tabindex="-1" data-praemie="gaia" aria-haspopup="dialog"><div class="praemie-logo" style="padding:0"><img src="gaiasculpture.png" width="106" alt="" height="36"></div><div class="praemie-tekst">1 × sculpture of your choice, without base (DKK&nbsp;2,400&#8288;–&#8288;4,200)</div><div class="praemie-se">See the prize ›</div></div>
+          <div class="praemie praemie-klik" aria-hidden="true" role="button" tabindex="-1" data-praemie="caramma" aria-haspopup="dialog"><div class="praemie-logo"><img src="caramma.png" width="90" alt="" height="13"></div><div class="praemie-tekst">1 × Support Kit baby bottles, 150 + 300 ml (DKK&nbsp;599)</div><div class="praemie-se">See the prize ›</div></div>
+          <div class="praemie praemie-klik" aria-hidden="true" role="button" tabindex="-1" data-praemie="luksusbaby" aria-haspopup="dialog"><div class="praemie-logo"><img src="luksusbaby.png" width="90" alt="" height="22"></div><div class="praemie-tekst">5 × gift cards for Luksusbaby (DKK&nbsp;500 each)</div><div class="praemie-se">See the prize ›</div></div>
+          <div class="praemie praemie-klik" aria-hidden="true" role="button" tabindex="-1" data-praemie="hustclaire" aria-haspopup="dialog"><div class="praemie-logo"><img src="hustclaire.png" width="94" alt="" height="15"></div><div class="praemie-tekst">1 × gift card for Hust &amp; Claire (DKK&nbsp;1,500)</div><div class="praemie-se">See the prize ›</div></div>
+          <div class="praemie praemie-klik" aria-hidden="true" role="button" tabindex="-1" data-praemie="flexa" aria-haspopup="dialog"><div class="praemie-logo"><img src="flexa.png" width="70" alt="" height="26"></div><div class="praemie-tekst">1 × FLEXA WHITE single bed (DKK&nbsp;3,499)</div><div class="praemie-se">See the prize ›</div></div>
+          <div class="praemie praemie-klik" aria-hidden="true" role="button" tabindex="-1" data-praemie="carriwell" aria-haspopup="dialog"><div class="praemie-logo"><img src="carriwell.png" width="90" alt="" height="18"></div><div class="praemie-tekst">1 × postpartum pack from Carriwell (DKK&nbsp;499.95)</div><div class="praemie-se">See the prize ›</div></div>
+          <div class="praemie praemie-klik" aria-hidden="true" role="button" tabindex="-1" data-praemie="thatsmine" aria-haspopup="dialog"><div class="praemie-logo"><img src="thatsmine.png" width="90" alt="" height="21"></div><div class="praemie-tekst">3 × gift cards for That's Mine (DKK&nbsp;500 each)</div><div class="praemie-se">See the prize ›</div></div>
+          <div class="praemie praemie-klik" aria-hidden="true" role="button" tabindex="-1" data-praemie="tuttelu" aria-haspopup="dialog"><div class="praemie-logo"><img src="tuttelu.png" width="90" alt="" height="28"></div><div class="praemie-tekst">1 × one-month nappy subscription (DKK&nbsp;340)</div><div class="praemie-se">See the prize ›</div></div>
+          <div class="praemie praemie-klik" aria-hidden="true" role="button" tabindex="-1" data-praemie="bibs" aria-haspopup="dialog"><div class="praemie-logo"><img src="bibs.png" width="62" alt="" height="22"></div><div class="praemie-tekst">5 × Try-it Pack from BIBS (DKK&nbsp;155 each)</div><div class="praemie-se">See the prize ›</div></div>
+          <div class="praemie" aria-hidden="true"><div class="praemie-logo"><img src="babysam.png" width="86" alt="" height="20"></div><div class="praemie-tekst">1 × Maxi-Cosi Mica 360 Plus car seat in Authentic Truffle <span style="white-space:nowrap">(DKK&nbsp;2,999)</span></div></div>
+          <div class="praemie praemie-klik" aria-hidden="true" role="button" tabindex="-1" data-praemie="sjaelfuld" aria-haspopup="dialog"><div class="praemie-logo"><img src="sjaelfuld.png" width="96" alt="" height="24"></div><div class="praemie-tekst">3 × 5 months' access to Sjælfuld Samling, in Danish (DKK&nbsp;495 each)</div><div class="praemie-se">See the prize ›</div></div>
+          <div class="praemie" aria-hidden="true"><div class="praemie-logo"><img src="frisorerne-ll.png" width="96" alt="" height="11"></div><div class="praemie-tekst">1 × children's haircut at Frisørerne L &amp; L <span style="white-space:nowrap">(up to DKK&nbsp;380)</span></div></div>
+          <div class="praemie praemie-klik" aria-hidden="true" role="button" tabindex="-1" data-praemie="dulille" aria-haspopup="dialog"><div class="praemie-logo"><img src="dulille.png" width="58" alt="" height="18"></div><div class="praemie-tekst">3 × online baby massage course (in Danish) + conversation cards (DKK 549 each)</div><div class="praemie-se">See the prize ›</div></div>
+          <div class="praemie praemie-klik" aria-hidden="true" role="button" tabindex="-1" data-praemie="mmsm" aria-haspopup="dialog"><div class="praemie-logo" style="padding:0"><img src="migogminstoremave-vandret.png" width="120" alt="" height="42"></div><div class="praemie-tekst">3 × online breastfeeding course, in Danish (DKK 199 each)</div><div class="praemie-se">See the prize ›</div></div>
+          <div class="praemie praemie-klik" aria-hidden="true" role="button" tabindex="-1" data-praemie="gaia" aria-haspopup="dialog"><div class="praemie-logo" style="padding:0"><img src="gaiasculpture.png" width="106" alt="" height="36"></div><div class="praemie-tekst">1 × sculpture of your choice, without base (DKK&nbsp;2,400&#8288;–&#8288;4,200)</div><div class="praemie-se">See the prize ›</div></div>
+          <div class="praemie praemie-klik" aria-hidden="true" role="button" tabindex="-1" data-praemie="caramma" aria-haspopup="dialog"><div class="praemie-logo"><img src="caramma.png" width="90" alt="" height="13"></div><div class="praemie-tekst">1 × Support Kit baby bottles, 150 + 300 ml (DKK&nbsp;599)</div><div class="praemie-se">See the prize ›</div></div>
+          <div class="praemie praemie-klik" aria-hidden="true" role="button" tabindex="-1" data-praemie="luksusbaby" aria-haspopup="dialog"><div class="praemie-logo"><img src="luksusbaby.png" width="90" alt="" height="22"></div><div class="praemie-tekst">5 × gift cards for Luksusbaby (DKK&nbsp;500 each)</div><div class="praemie-se">See the prize ›</div></div>
+          <div class="praemie praemie-klik" aria-hidden="true" role="button" tabindex="-1" data-praemie="hustclaire" aria-haspopup="dialog"><div class="praemie-logo"><img src="hustclaire.png" width="94" alt="" height="15"></div><div class="praemie-tekst">1 × gift card for Hust &amp; Claire (DKK&nbsp;1,500)</div><div class="praemie-se">See the prize ›</div></div>
+          <div class="praemie praemie-klik" aria-hidden="true" role="button" tabindex="-1" data-praemie="flexa" aria-haspopup="dialog"><div class="praemie-logo"><img src="flexa.png" width="70" alt="" height="26"></div><div class="praemie-tekst">1 × FLEXA WHITE single bed (DKK&nbsp;3,499)</div><div class="praemie-se">See the prize ›</div></div>
+          <div class="praemie praemie-klik" aria-hidden="true" role="button" tabindex="-1" data-praemie="carriwell" aria-haspopup="dialog"><div class="praemie-logo"><img src="carriwell.png" width="90" alt="" height="18"></div><div class="praemie-tekst">1 × postpartum pack from Carriwell (DKK&nbsp;499.95)</div><div class="praemie-se">See the prize ›</div></div>
+          <div class="praemie praemie-klik" aria-hidden="true" role="button" tabindex="-1" data-praemie="thatsmine" aria-haspopup="dialog"><div class="praemie-logo"><img src="thatsmine.png" width="90" alt="" height="21"></div><div class="praemie-tekst">3 × gift cards for That's Mine (DKK&nbsp;500 each)</div><div class="praemie-se">See the prize ›</div></div>
+          <div class="praemie praemie-klik" aria-hidden="true" role="button" tabindex="-1" data-praemie="tuttelu" aria-haspopup="dialog"><div class="praemie-logo"><img src="tuttelu.png" width="90" alt="" height="28"></div><div class="praemie-tekst">1 × one-month nappy subscription (DKK&nbsp;340)</div><div class="praemie-se">See the prize ›</div></div>
+          <div class="praemie praemie-klik" aria-hidden="true" role="button" tabindex="-1" data-praemie="bibs" aria-haspopup="dialog"><div class="praemie-logo"><img src="bibs.png" width="62" alt="" height="22"></div><div class="praemie-tekst">5 × Try-it Pack from BIBS (DKK&nbsp;155 each)</div><div class="praemie-se">See the prize ›</div></div>
+          <div class="praemie" aria-hidden="true"><div class="praemie-logo"><img src="babysam.png" width="86" alt="" height="20"></div><div class="praemie-tekst">1 × Maxi-Cosi Mica 360 Plus car seat in Authentic Truffle <span style="white-space:nowrap">(DKK&nbsp;2,999)</span></div></div>
+          <div class="praemie praemie-klik" aria-hidden="true" role="button" tabindex="-1" data-praemie="sjaelfuld" aria-haspopup="dialog"><div class="praemie-logo"><img src="sjaelfuld.png" width="96" alt="" height="24"></div><div class="praemie-tekst">3 × 5 months' access to Sjælfuld Samling, in Danish (DKK&nbsp;495 each)</div><div class="praemie-se">See the prize ›</div></div>
+          <div class="praemie" aria-hidden="true"><div class="praemie-logo"><img src="frisorerne-ll.png" width="96" alt="" height="11"></div><div class="praemie-tekst">1 × children's haircut at Frisørerne L &amp; L <span style="white-space:nowrap">(up to DKK&nbsp;380)</span></div></div>
+        </div>
+      </div>
+
+      <div class="gave-punkter">
+        <div class="gave-punkt">👥&nbsp; <span><b>Who can take part:</b> Everyone on the waiting list who, after the launch, has an active Miingle Plus subscription – also during the free trial – by the deadline. If you meet the conditions, you are automatically entered. You must be 18 or older.</span></div>
+        <div class="gave-punkt">💳&nbsp; <span><b>Subscription and price:</b> Miingle Plus costs DKK 69/month, DKK 349 for 6 months or DKK 599 for 12 months – the same price for everyone, whether or not you take part. There is no extra charge for taking part; the prize draw is an extra member perk, not part of the subscription price. The minimum purchase is one month (DKK 69), and the subscription can be cancelled at the end of the period.</span></div>
+        <div class="gave-punkt">⏳&nbsp; <span><b>Deadline:</b> You must be on the waiting list no later than the day before the launch (we expect to launch on 1 February 2027). After that you have 14 days – up to and including 14 February 2027 – to get Miingle Plus. Then you are automatically entered.</span></div>
+        <div class="gave-punkt">📅&nbsp; <span><b>When the draw takes place:</b> No later than 2 weeks after the launch (expected by 15 February 2027).</span></div>
+        <div class="gave-punkt">🎲&nbsp; <span><b>How the winners are drawn:</b> By random draw among everyone on the waiting list who has an active Plus subscription on the day of the draw (paid or in the free trial). Everyone has one entry. Taking part is free and voluntary – if you don't want to take part, you can opt out in the app or write to support@miingle.dk.</span></div>
+        <div class="gave-punkt">🎯&nbsp; <span><b>One prize per person:</b> The prizes and their value are listed above. You can win at most one prize.</span></div>
+        <div class="gave-punkt">✉️&nbsp; <span><b>How you will be notified:</b> Winners are contacted at the email linked to their Miingle account (the same email as on the waiting list). If a winner does not reply within 14 days, we draw a new winner.</span></div>
+        <div class="gave-punkt">📦&nbsp; <span><b>Delivery:</b> The prize is sent or handed over directly by the partner who provided it, no later than 14 days after the winner has replied. The prize cannot be exchanged for cash. Any Danish prize tax (gevinstafgift) is paid by Miingle – the winner does not pay tax on the prize.</span></div>
+        <div class="gave-punkt">🏢&nbsp; <span><b>Organiser:</b> Miingle ApS, CVR 41785942, Greve Main 42, 2670 Greve. This is a translation – in case of doubt, the <a href="/" style="color:inherit">Danish terms</a> apply.</span></div>
+      </div>
+      <div class="gdpr-linje">Your email address is only used by Miingle. If you win, we share your email with the partner whose prize you have won – solely so the prize can be delivered.</div>
+    </div>
+
+    <div class="faq">
+      <h2>Frequently asked questions</h2>
+      <details class="faq-item">
+        <summary>Is the app in English?</summary>
+        <p>Yes. The app follows your phone's language, so it's in English if your phone is. Walks and groups are open to everyone – expert talks are held in Danish.</p>
+      </details>
+      <details class="faq-item">
+        <summary>When does the app launch?</summary>
+        <p>We're aiming for 1 February 2027. You'll be among the first to hear when it happens — no matter how many others have signed up.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Does it cost anything to sign up?</summary>
+        <p>No, it's completely free to be on the waiting list, and you don't commit to anything. The app itself has a free version and a Plus subscription (DKK 69/month), which you only choose once the app has launched.</p>
+      </details>
+      <details class="faq-item">
+        <summary>What do I get from signing up now rather than later?</summary>
+        <p>Three things: You'll hear from us along the way up to the launch, so you never miss it. You can take part in the prize draw for prizes from our partners when the app launches (for Plus members – see the terms above). And you get a personal discount code for <b>DKK 29/month for the first 3 months (normally DKK 69)</b> — a perk only for those who sign up before we launch.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Can I unsubscribe at any time?</summary>
+        <p>Yes, with one click in any email we send. No questions, no hassle.</p>
+      </details>
+    </div>
+
+    <div class="partnere">
+      <div class="label">In partnership with</div>
+      <div class="partner-track-wrap">
+        <div class="partner-track">
+          <div class="partner-chip"><img src="dulille.png" width="89" alt="Dulille" height="28"></div>
+          <div class="partner-chip" style="padding:4px 12px"><img src="migogminstoremave-vandret.png" width="103" alt="Mig og min store mave" height="36"></div>
+          <div class="partner-chip" style="padding:13px 16px"><img src="kube.png" width="75" alt="KU.BE" height="18"></div>
+          <div class="partner-chip" style="padding:8px 14px"><img src="bibs.png" width="78" alt="BIBS" height="28"></div>
+          <div class="partner-chip" style="padding:14px 18px"><img src="caramma.png" width="104" alt="Caramma" height="15"></div>
+          <div class="partner-chip" style="padding:9px 16px"><img src="luksusbaby.png" width="93" alt="Luksusbaby" height="23"></div>
+          <div class="partner-chip" style="padding:12px 16px"><img src="hustclaire.png" width="113" alt="Hust &amp; Claire" height="18"></div>
+          <div class="partner-chip" style="padding:12px 16px"><img src="carriwell.png" width="100" alt="Carriwell" height="20"></div>
+          <div class="partner-chip" style="padding:9px 16px"><img src="thatsmine.png" width="102" alt="That's Mine" height="24"></div>
+          <div class="partner-chip" style="padding:8px 14px"><img src="tuttelu.png" width="92" alt="Tuttelu" height="29"></div>
+          <div class="partner-chip" style="padding:10px 16px"><img src="flexa.png" width="82" alt="Flexa" height="30"></div>
+                    <div class="partner-chip" aria-hidden="true"><img src="dulille.png" width="89" alt="" height="28"></div>
+          <div class="partner-chip" style="padding:4px 12px" aria-hidden="true"><img src="migogminstoremave-vandret.png" width="103" alt="" height="36"></div>
+          <div class="partner-chip" style="padding:13px 16px" aria-hidden="true"><img src="kube.png" width="75" alt="" height="18"></div>
+          <div class="partner-chip" style="padding:8px 14px" aria-hidden="true"><img src="bibs.png" width="78" alt="" height="28"></div>
+          <div class="partner-chip" style="padding:14px 18px" aria-hidden="true"><img src="caramma.png" width="104" alt="" height="15"></div>
+          <div class="partner-chip" style="padding:9px 16px" aria-hidden="true"><img src="luksusbaby.png" width="93" alt="" height="23"></div>
+          <div class="partner-chip" style="padding:12px 16px" aria-hidden="true"><img src="hustclaire.png" width="113" alt="" height="18"></div>
+          <div class="partner-chip" style="padding:12px 16px" aria-hidden="true"><img src="carriwell.png" width="100" alt="" height="20"></div>
+          <div class="partner-chip" style="padding:9px 16px" aria-hidden="true"><img src="thatsmine.png" width="102" alt="" height="24"></div>
+          <div class="partner-chip" style="padding:8px 14px" aria-hidden="true"><img src="tuttelu.png" width="92" alt="" height="29"></div>
+          <div class="partner-chip" style="padding:10px 16px" aria-hidden="true"><img src="flexa.png" width="82" alt="" height="30"></div>
+                    <div class="partner-chip" aria-hidden="true"><img src="dulille.png" width="89" alt="" height="28"></div>
+          <div class="partner-chip" style="padding:4px 12px" aria-hidden="true"><img src="migogminstoremave-vandret.png" width="103" alt="" height="36"></div>
+          <div class="partner-chip" style="padding:13px 16px" aria-hidden="true"><img src="kube.png" width="75" alt="" height="18"></div>
+          <div class="partner-chip" style="padding:8px 14px" aria-hidden="true"><img src="bibs.png" width="78" alt="" height="28"></div>
+          <div class="partner-chip" style="padding:14px 18px" aria-hidden="true"><img src="caramma.png" width="104" alt="" height="15"></div>
+          <div class="partner-chip" style="padding:9px 16px" aria-hidden="true"><img src="luksusbaby.png" width="93" alt="" height="23"></div>
+          <div class="partner-chip" style="padding:12px 16px" aria-hidden="true"><img src="hustclaire.png" width="113" alt="" height="18"></div>
+          <div class="partner-chip" style="padding:12px 16px" aria-hidden="true"><img src="carriwell.png" width="100" alt="" height="20"></div>
+          <div class="partner-chip" style="padding:9px 16px" aria-hidden="true"><img src="thatsmine.png" width="102" alt="" height="24"></div>
+          <div class="partner-chip" style="padding:8px 14px" aria-hidden="true"><img src="tuttelu.png" width="92" alt="" height="29"></div>
+          <div class="partner-chip" style="padding:10px 16px" aria-hidden="true"><img src="flexa.png" width="82" alt="" height="30"></div>
+                    <!-- Dubleret sæt — nødvendigt for sømløs uendelig loop (translateX -50%) -->
+          <div class="partner-chip" aria-hidden="true"><img src="dulille.png" width="89" alt="" height="28"></div>
+          <div class="partner-chip" style="padding:4px 12px" aria-hidden="true"><img src="migogminstoremave-vandret.png" width="103" alt="" height="36"></div>
+          <div class="partner-chip" style="padding:13px 16px" aria-hidden="true"><img src="kube.png" width="75" alt="" height="18"></div>
+          <div class="partner-chip" style="padding:8px 14px" aria-hidden="true"><img src="bibs.png" width="78" alt="" height="28"></div>
+          <div class="partner-chip" style="padding:14px 18px" aria-hidden="true"><img src="caramma.png" width="104" alt="" height="15"></div>
+          <div class="partner-chip" style="padding:9px 16px" aria-hidden="true"><img src="luksusbaby.png" width="93" alt="" height="23"></div>
+          <div class="partner-chip" style="padding:12px 16px" aria-hidden="true"><img src="hustclaire.png" width="113" alt="" height="18"></div>
+          <div class="partner-chip" style="padding:12px 16px" aria-hidden="true"><img src="carriwell.png" width="100" alt="" height="20"></div>
+          <div class="partner-chip" style="padding:9px 16px" aria-hidden="true"><img src="thatsmine.png" width="102" alt="" height="24"></div>
+          <div class="partner-chip" style="padding:8px 14px" aria-hidden="true"><img src="tuttelu.png" width="92" alt="" height="29"></div>
+          <div class="partner-chip" style="padding:10px 16px" aria-hidden="true"><img src="flexa.png" width="82" alt="" height="30"></div>
+                    <div class="partner-chip" aria-hidden="true"><img src="dulille.png" width="89" alt="" height="28"></div>
+          <div class="partner-chip" style="padding:4px 12px" aria-hidden="true"><img src="migogminstoremave-vandret.png" width="103" alt="" height="36"></div>
+          <div class="partner-chip" style="padding:13px 16px" aria-hidden="true"><img src="kube.png" width="75" alt="" height="18"></div>
+          <div class="partner-chip" style="padding:8px 14px" aria-hidden="true"><img src="bibs.png" width="78" alt="" height="28"></div>
+          <div class="partner-chip" style="padding:14px 18px" aria-hidden="true"><img src="caramma.png" width="104" alt="" height="15"></div>
+          <div class="partner-chip" style="padding:9px 16px" aria-hidden="true"><img src="luksusbaby.png" width="93" alt="" height="23"></div>
+          <div class="partner-chip" style="padding:12px 16px" aria-hidden="true"><img src="hustclaire.png" width="113" alt="" height="18"></div>
+          <div class="partner-chip" style="padding:12px 16px" aria-hidden="true"><img src="carriwell.png" width="100" alt="" height="20"></div>
+          <div class="partner-chip" style="padding:9px 16px" aria-hidden="true"><img src="thatsmine.png" width="102" alt="" height="24"></div>
+          <div class="partner-chip" style="padding:8px 14px" aria-hidden="true"><img src="tuttelu.png" width="92" alt="" height="29"></div>
+          <div class="partner-chip" style="padding:10px 16px" aria-hidden="true"><img src="flexa.png" width="82" alt="" height="30"></div>
+                    <div class="partner-chip" aria-hidden="true"><img src="dulille.png" width="89" alt="" height="28"></div>
+          <div class="partner-chip" style="padding:4px 12px" aria-hidden="true"><img src="migogminstoremave-vandret.png" width="103" alt="" height="36"></div>
+          <div class="partner-chip" style="padding:13px 16px" aria-hidden="true"><img src="kube.png" width="75" alt="" height="18"></div>
+          <div class="partner-chip" style="padding:8px 14px" aria-hidden="true"><img src="bibs.png" width="78" alt="" height="28"></div>
+          <div class="partner-chip" style="padding:14px 18px" aria-hidden="true"><img src="caramma.png" width="104" alt="" height="15"></div>
+          <div class="partner-chip" style="padding:9px 16px" aria-hidden="true"><img src="luksusbaby.png" width="93" alt="" height="23"></div>
+          <div class="partner-chip" style="padding:12px 16px" aria-hidden="true"><img src="hustclaire.png" width="113" alt="" height="18"></div>
+          <div class="partner-chip" style="padding:12px 16px" aria-hidden="true"><img src="carriwell.png" width="100" alt="" height="20"></div>
+          <div class="partner-chip" style="padding:9px 16px" aria-hidden="true"><img src="thatsmine.png" width="102" alt="" height="24"></div>
+          <div class="partner-chip" style="padding:8px 14px" aria-hidden="true"><img src="tuttelu.png" width="92" alt="" height="29"></div>
+          <div class="partner-chip" style="padding:10px 16px" aria-hidden="true"><img src="flexa.png" width="82" alt="" height="30"></div>
+          </div>
+      </div>
+    </div>
+
+    <footer>© Miingle ApS · CVR&nbsp;41785942<br>Greve&nbsp;Main&nbsp;42, 2670&nbsp;Greve · <a href="privacy-policy.html" style="color:inherit">Privacy policy</a> · <a href="terms.html" style="color:inherit">Terms</a> · <a href="support-en.html" style="color:inherit">Support</a> · <a href="/" style="color:inherit" lang="da">Dansk</a> · <a href="cookiepolitik.html" style="color:inherit" onclick="if(window.cookieIndstillinger){event.preventDefault();cookieIndstillinger()}">Cookies</a></footer>
+  </div>
+
+  <script>
+    // ── Lancering — sæt LANCERET til true og APP_STORE_URL til det rigtige
+    // link, den dag appen er på App Store. Siden skifter så automatisk fra
+    // venteliste-formular til en download-knap. Ingen anden ændring nødvendig.
+    var LANCERET = false;
+    // ── Ventelisten er midlertidigt lukket for nye tilmeldinger (18/10-2026).
+    // Sæt til true for at åbne igen – og sæt app_indstillinger.venteliste_aaben = 'ja' i Supabase.
+    var VENTELISTE_AABEN = true;
+    if (!VENTELISTE_AABEN && !LANCERET) {
+      document.getElementById('venteliste-form').hidden = true;
+      var m = document.getElementById('melding');
+      m.textContent = 'The waiting list opens soon – check back in a little while.';
+      m.className = 'melding vis'; m.style.background = 'var(--card)'; m.style.border = '1px solid var(--border)'; m.style.color = 'var(--text)';
+    }
+    var APP_STORE_URL = 'https://apps.apple.com/app/idXXXXXXXXXX'; // udskift med rigtigt link ved lancering
+
+    if (LANCERET) {
+      document.getElementById('badge').textContent = 'Launched 🎉';
+      document.getElementById('lancerer-dato').hidden = true;
+      document.getElementById('countdown').hidden = true;
+      document.getElementById('kicker').textContent = 'Miingle is here';
+      document.getElementById('kicker').hidden = false;
+      document.getElementById('headline').innerHTML = '<span class="accent">Miingle</span> with parents near you';
+      document.getElementById('lead-tekst').textContent = 'Miingle is now ready to download. Walks, café visits and talks with experts (in Danish), articles full of good advice — and much more. Meet other parents in your neighbourhood, all in one place.';
+      document.querySelector('.card').hidden = true;
+      document.querySelector('.trust-row').hidden = true;
+      var downloadKnap = document.getElementById('download-knap');
+      downloadKnap.href = APP_STORE_URL;
+      document.getElementById('download-sektion').hidden = false;
+    }
+
+    // ── Nedtælling til lancering (1. februar 2027, dansk tid) ─────────────
+    var launchDato = new Date('2027-02-01T00:00:00+01:00').getTime();
+    function opdaterNedtælling() {
+      var nu = new Date().getTime();
+      var diff = Math.max(0, launchDato - nu);
+      var dage = Math.floor(diff / 86400000);
+      var timer = Math.floor((diff % 86400000) / 3600000);
+      var min = Math.floor((diff % 3600000) / 60000);
+      var sek = Math.floor((diff % 60000) / 1000);
+      document.getElementById('cd-days').textContent = dage;
+      document.getElementById('cd-hours').textContent = String(timer).padStart(2, '0');
+      document.getElementById('cd-min').textContent = String(min).padStart(2, '0');
+      document.getElementById('cd-sec').textContent = String(sek).padStart(2, '0');
+    }
+    opdaterNedtælling();
+    setInterval(opdaterNedtælling, 1000);
+
+    // ── Ægte social proof — vises KUN hvis et rigtigt tal er sat herunder.
+    // Ingen opdigtede tal. Sæt ANTAL_TILMELDT til et rigtigt tal fra Supabase-tabellen
+    // venteliste_landingsside for at vise den.
+    var ANTAL_TILMELDT = null; // fx 214 — sæt til et rigtigt tal, eller lad stå null for at skjule
+    if (ANTAL_TILMELDT && ANTAL_TILMELDT > 0) {
+      document.getElementById('social-proof-tekst').textContent = ANTAL_TILMELDT + ' parents have already signed up';
+      document.getElementById('social-proof').hidden = false;
+    }
+
+    // ── Ægte, håndhævet obligatorisk samtykke ──────────────────────────────
+    // Almindelig HTML5 `required` + native "checkValidity()", som browseren
+    // selv håndhæver, uanset backend.
+    var formular = document.getElementById('venteliste-form');
+    var checkbox = document.getElementById('samtykke-boks');
+    var knap = document.getElementById('submit-knap');
+    var meldingBoks = document.getElementById('melding');
+    var lodderBadge = document.getElementById('lodder-badge');
+    var delLink = window.location.origin + '/en/'; // opdateres til personligt link efter tilmelding/?mine=
+
+    function visMelding(tekst, type) {
+      meldingBoks.textContent = tekst;
+      meldingBoks.className = 'melding vis ' + type;
+    }
+
+    // Ingen bekræftelsesmail længere (12/12-2026): man er på ventelisten, så snart man har tilmeldt sig.
+    // Ét lod pr. person (ingen ekstra lodder for venner) – med Plus er man automatisk med i lodtrækningen (fra 12/12-2026).
+    function visLodderBadge() {
+      var tekst = '🎟️ You\'re on the waiting list – with Miingle Plus you\'re automatically entered into the prize draw';
+      lodderBadge.textContent = tekst;
+      lodderBadge.hidden = false;
+    }
+    function skjulFormular() {
+      formular.style.display = 'none';
+      document.querySelector('.trust-row').style.display = 'none';
+      document.getElementById('del-besked').classList.add('vis');
+    }
+    var FN = 'https://uvnxbxawydlarjdpubww.supabase.co/functions/v1/';
+
+    // ── Henvisninger (?ref=) og eget lodder-tjek (?mine=) via URL ──────────
+    var urlParams = new URLSearchParams(window.location.search);
+    var henvistAfKode = urlParams.get('ref');
+    // Kampagnekode (?k=flyer, ?k=instagram, ?k=bibs …): gemmes som kilde, så vi kan se, hvor tilmeldinger kommer fra
+    var kampagneKode = urlParams.get('k');
+    var mitToken = urlParams.get('mine');
+    var bekraeftToken = urlParams.get('bekraeft');
+
+    function hentMineLodder(token) {
+      fetch(FN + 'venteliste-landingsside-mine-lodder?token=' + encodeURIComponent(token))
+        .then(function (res) { return res.ok ? res.json() : null; })
+        .then(function (data) {
+          if (!data) return;
+          delLink = data.referral_link;
+          visLodderBadge();
+        })
+        .catch(function () {});
+    }
+
+    if (bekraeftToken) {
+      // Gamle bekræftelseslinks fra mails sendt før 12/12-2026 virker stadig
+      fetch(FN + 'venteliste-landingsside-bekraeft?token=' + encodeURIComponent(bekraeftToken))
+        .then(function (res) { return res.json().then(function (d) { return { ok: res.ok, d: d }; }); })
+        .then(function (svar) {
+          if (!svar.ok) { visMelding('This link no longer works. Sign up again with the same email.', 'fejl'); return; }
+          visMelding('You\'re on the waiting list 🎉 You can take part in the prize draw in the app when we launch 🎟️', 'success');
+          skjulFormular();
+          if (svar.d.mine_token) {
+            history.replaceState(null, '', window.location.pathname + '?mine=' + svar.d.mine_token);
+            hentMineLodder(svar.d.mine_token);
+          }
+        })
+        .catch(function () { visMelding('Something went wrong. Try the link again in a little while.', 'fejl'); });
+    } else if (mitToken) {
+      hentMineLodder(mitToken);
+    }
+
+    formular.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!formular.checkValidity()) {
+        formular.reportValidity();
+        return;
+      }
+      knap.disabled = true;
+      knap.textContent = 'Sending...';
+
+      var emailInput = document.getElementById('email-input');
+      var body = { email: emailInput.value, sprog: 'en' };
+      if (henvistAfKode) body.henvist_af_kode = henvistAfKode;
+      if (kampagneKode) body.kilde = kampagneKode;
+
+      fetch(formular.action, {
+        method: 'POST',
+        headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+      })
+        .then(function (res) {
+          if (!res.ok) throw new Error('fejl');
+          return res.json().catch(function () { return {}; });
+        })
+        .then(function (json) {
+          if (window.miingleLead) window.miingleLead();   // Meta-hændelse "Lead" – kun hvis man har accepteret cookies
+          visMelding('You\'re on the waiting list! 🎉 We\'ve sent you a welcome email, and when we launch on 1 February 2027, you\'ll get your code for DKK 29/month for the first 3 months.', 'success');
+          skjulFormular();
+          if (json && json.referral_link) {
+            delLink = json.referral_link;
+          }
+          if (json && json.mine_token) hentMineLodder(json.mine_token);
+          if (json && json.mine_token) {
+            history.replaceState(null, '', window.location.pathname + '?mine=' + json.mine_token);
+          }
+        })
+        .catch(function () {
+          visMelding('Something went wrong. Try again, or write to us at support@miingle.dk.', 'fejl');
+          knap.disabled = false;
+          knap.textContent = 'Join the waiting list';
+        });
+    });
+
+    var kopierKnap = document.getElementById('kopier-link-knap');
+    kopierKnap.addEventListener('click', function () {
+      navigator.clipboard.writeText(delLink).then(function () {
+        kopierKnap.textContent = '✅ Link copied!';
+        setTimeout(function () { kopierKnap.textContent = '🔗 Copy link'; }, 2000);
+      });
+    });
+  </script>
+<div class="pm-baggrund" id="pm" role="dialog" aria-modal="true" aria-labelledby="pm-titel" hidden>
+  <div class="pm-kort">
+    <button class="pm-luk" type="button" aria-label="Close">✕</button>
+    <img class="pm-billede" id="pm-billede" src="" alt="">
+    <div class="pm-indhold">
+      <div class="pm-top"><img id="pm-logo" src="" alt=""><span class="pm-vaerdi" id="pm-vaerdi"></span></div>
+      <h3 class="pm-titel" id="pm-titel"></h3>
+      <p class="pm-tekst" id="pm-tekst"></p>
+    </div>
+  </div>
+</div>
+<script>
+// Præmievinduet: ét vindue, indhold fra PRAEMIER efter data-praemie på det kort, man trykker på
+var PRAEMIER = {
+ "bibs": {
+  "billede": "praemier/bibs.jpg",
+  "alt": "BIBS Try-It Collection with four pacifiers in different shapes",
+  "fit": null,
+  "pos": "50% 50%",
+  "logo": "bibs.png",
+  "lb": 62,
+  "lh": 22,
+  "vaerdi": "DKK 155 each",
+  "titel": "5 × Try-it Pack from BIBS",
+  "tekst": "With BIBS' Try-it Pack you can try different pacifier shapes and materials and find the one your baby likes best – without buying a full pack of each. The pacifiers are designed and made in Denmark.",
+  "navn": "BIBS"
+ },
+ "dulille": {
+  "billede": "praemier/dulille.jpg",
+  "alt": "Parent giving a smiling baby a massage",
+  "fit": null,
+  "pos": "50% 50%",
+  "logo": "dulille.png",
+  "lb": 58,
+  "lh": 18,
+  "vaerdi": "DKK 549 each",
+  "titel": "3 × online baby massage course + conversation cards",
+  "tekst": "The online course »Calming baby massage« teaches you a gentle massage routine that brings physical calm and better sleep and strengthens your bond. You get video guides and a short routine of about 11 minutes – perfect as part of the bedtime routine – with access in the app and browser. The course is in Danish. It comes with the conversation cards »Small Baby – Big Questions«, with 71 questions in Danish and English that can open up honest, present conversations about life with a baby.",
+  "navn": "DuLille"
+ },
+ "mmsm": {
+  "billede": "praemier/mmsm.jpg",
+  "alt": "Mig og min store mave – logo",
+  "fit": null,
+  "pos": "50% 50%",
+  "logo": "migogminstoremave-vandret.png",
+  "lb": 120,
+  "lh": 42,
+  "vaerdi": "DKK 199 each",
+  "titel": "3 × online breastfeeding course (in Danish)",
+  "tekst": "An online breastfeeding course from Mig og min store mave by birth therapist Frederikke Lykke, which helps with breastfeeding and breastfeeding positions, among other things. As she writes herself: it is never too late to »start over« with breastfeeding – because breastfeeding should never hurt. The course is in Danish.",
+  "navn": "Mig og min store mave"
+ },
+ "gaia": {
+  "billede": "praemier/gaia.jpg",
+  "alt": "White pregnancy sculpture from Gaiasculpture",
+  "fit": null,
+  "pos": "50% 50%",
+  "logo": "gaiasculpture.png",
+  "lb": 106,
+  "lh": 36,
+  "vaerdi": "DKK 2,400–4,200",
+  "titel": "1 × sculpture of your choice, without base",
+  "tekst": "Gaiasculpture creates unique 3D pregnancy sculptures shaped after your own body – a beautiful piece for your home that captures the very special time when your body carried and created life. Anne makes everything by hand, from the scan to the last brushstroke: the figure is printed in bioplastic and then sanded and painted by hand. The sculptures come in three sizes (11, 13 and 15 cm), and you choose the pose, coating and finish yourself.",
+  "navn": "Gaiasculpture"
+ },
+ "sjaelfuld": {
+  "billede": "praemier/sjaelfuld.jpg",
+  "alt": "Pregnant woman with a flower crown and her hands on her belly",
+  "fit": null,
+  "pos": "50% 35%",
+  "logo": "sjaelfuld.png",
+  "lb": 96,
+  "lh": 24,
+  "vaerdi": "DKK 495 each",
+  "titel": "3 × 5 months' access to Sjælfuld Samling (in Danish)",
+  "tekst": "Sjælfuld Samling is a caring universe of meditations, knowledge and guidance that helps you find calm in your body, strengthen the connection with your child and meet your pregnancy, birth and motherhood with more confidence. You get guided meditations, knowledge and documents about pregnancy, birth and parental leave, exercises that support the body and short videos you can return to again and again. The collection is in the Sjælfuld app, is in Danish and was created by midwife and healer Mie Malene.",
+  "navn": "Sjælfuld"
+ },
+ "tuttelu": {
+  "billede": "praemier/tuttelu.jpg",
+  "alt": "Baby in a Tuttelu nappy on a bed",
+  "fit": null,
+  "pos": "50% 50%",
+  "logo": "tuttelu.png",
+  "lb": 90,
+  "lh": 28,
+  "vaerdi": "DKK 340",
+  "titel": "1 × one-month nappy subscription",
+  "tekst": "With Tuttelu's nappy subscription you get nappies delivered straight to your door – 5 packs in sizes of your choice, equal to a month's use. The nappies contain more bamboo, which replaces some of the plastic, are soft on the skin, absorb up to 2x more than traditional nappies and have elastic at both the back and the legs. The materials are OEKO-TEX® certified, and the packaging is made with 82% recycled paper.",
+  "navn": "Tuttelu"
+ },
+ "caramma": {
+  "billede": "praemier/caramma.jpg",
+  "alt": "Caramma Support Kit: two baby bottles and an extra teat",
+  "fit": null,
+  "pos": "50% 50%",
+  "logo": "caramma.png",
+  "lb": 90,
+  "lh": 13,
+  "vaerdi": "DKK 599",
+  "titel": "1 × Support Kit baby bottles (150 + 300 ml)",
+  "tekst": "A Support Kit gives you what you need to get off to a good start: a small bottle (150 ml), a large bottle (300 ml) and an extra teat. The patented valve system gives a slow, natural flow in all feeding positions, and the air-free system is anti-colic. The bottles are made of soft silicone, designed to avoid microplastics, and were developed together with parents and healthcare professionals. Designed in Denmark and winner of the Danish Design Award 2024.",
+  "navn": "Caramma"
+ },
+ "luksusbaby": {
+  "billede": "praemier/luksusbaby.jpg",
+  "alt": "Luksusbaby gift card with a brown ribbon",
+  "fit": null,
+  "pos": "50% 50%",
+  "logo": "luksusbaby.png",
+  "lb": 90,
+  "lh": 22,
+  "vaerdi": "DKK 500 each",
+  "titel": "5 × gift cards for Luksusbaby",
+  "tekst": "Luksusbaby sells children's clothes, toys and gear. For Luksusbaby, a gift card is not just a piece of cardboard or paper, but rather a lovely piece of clothing, a toy or something else entirely that just hasn't been bought yet. The gift card has a code that is easy to use in the shop.",
+  "navn": "Luksusbaby"
+ },
+ "carriwell": {
+  "billede": "praemier/carriwell.jpg",
+  "alt": "Carriwell's postpartum pack with pads, nursing pads, briefs, a peri bottle and a gel pad",
+  "fit": null,
+  "pos": "50% 50%",
+  "logo": "carriwell.png",
+  "lb": 100,
+  "lh": 20,
+  "vaerdi": "DKK 499.95",
+  "titel": "1 × postpartum pack from Carriwell",
+  "tekst": "The postpartum pack is put together for the first time after giving birth – with care, comfort and relief. It includes postpartum pads, hospital briefs, maternity and postpartum briefs, silk and bamboo nursing pads, a peri bottle and a gel pad that can be used both warm and cold.",
+  "navn": "Carriwell"
+ },
+ "hustclaire": {
+  "billede": "praemier/hustclaire.jpg",
+  "alt": "Two babies in Hust & Claire bodysuits on a blue sofa",
+  "fit": null,
+  "pos": "50% 50%",
+  "logo": "hustclaire.png",
+  "lb": 113,
+  "lh": 18,
+  "vaerdi": "DKK 1,500",
+  "titel": "1 × gift card for Hust & Claire",
+  "tekst": "Hust & Claire makes Scandinavian-inspired children's clothes in timeless design – with a focus on quality and comfort for babies and children. The gift card can be used in their webshop, so you can choose the clothes that suit your little one.",
+  "navn": "Hust & Claire"
+ },
+ "flexa": {
+  "billede": "praemier/flexa.jpg",
+  "alt": "FLEXA WHITE single bed with crossbars, 90 × 200 cm",
+  "fit": null,
+  "pos": "50% 50%",
+  "logo": "flexa.png",
+  "lb": 82,
+  "lh": 30,
+  "vaerdi": "DKK 3,499",
+  "titel": "1 × FLEXA WHITE single bed with crossbars",
+  "tekst": "FLEXA WHITE single bed with crossbars design, size 90 x 200 cm. The bed is made of high-quality smooth, coloured MDF with legs in solid pine. It has curved slats for extra comfort and is part of the WHITE series, so you can rebuild the bed as your child grows. FLEXA makes flexible beds in Danish design and high quality, with safety and comfort in focus, designed for better sleep.",
+  "navn": "Flexa"
+ },
+ "thatsmine": {
+  "billede": "praemier/thatsmine.jpg",
+  "alt": "Children's clothes and gear from That's Mine",
+  "fit": null,
+  "pos": "50% 50%",
+  "logo": "thatsmine.png",
+  "lb": 102,
+  "lh": 24,
+  "vaerdi": "DKK 500 each",
+  "titel": "3 × gift cards for That's Mine",
+  "tekst": "That's Mine makes clothes, baby gear and things for the nursery – created by parents for parents in Denmark. The gift card can be used across the whole webshop, so you can choose what suits your little one.",
+  "navn": "That's Mine"
+ }
+};
+(function(){
+  var m=document.getElementById('pm'), sidst=null;
+  function $(id){return document.getElementById(id)}
+  function aabn(id, fra){
+    var p=PRAEMIER[id]; if(!p) return;
+    var b=$('pm-billede'); b.src=p.billede; b.alt=p.alt||p.titel; b.style.objectFit=p.fit||'cover'; b.style.objectPosition=p.pos||'50% 50%';
+    var l=$('pm-logo'); l.src=p.logo; l.alt=p.navn; l.width=p.lb; l.height=p.lh;
+    $('pm-vaerdi').textContent='Value '+p.vaerdi;
+    $('pm-titel').textContent=p.titel;
+    $('pm-tekst').textContent=p.tekst;
+    sidst=fra||null; m.hidden=false; m.classList.add('aaben');
+    if(fra) m.querySelector('.pm-luk').focus({preventScroll:true});
+  }
+  function luk(){ if(!m.classList.contains('aaben')) return; m.classList.remove('aaben'); m.hidden=true; if(sidst) sidst.focus({preventScroll:true}); }
+  document.querySelectorAll('.praemie-klik').forEach(function(k){
+    k.addEventListener('click',function(){aabn(k.dataset.praemie,k)});
+    k.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();aabn(k.dataset.praemie,k)}});
+  });
+  m.addEventListener('click',function(e){if(e.target===m||e.target.closest('.pm-luk'))luk()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')luk()});
+  var h=location.hash.match(/^#praemie=([a-z0-9-]+)/); if(h) aabn(h[1]);
+})();
+</script>
+
+<script>
+// Pause båndet med Web Animations API i stedet for CSS :hover — Safari springer, når en kørende transform-animation pauses med animation-play-state
+(function(){var w=document.querySelector('.praemier-wrap'),t=document.querySelector('.praemier-track');if(!w||!t||!t.getAnimations)return;
+function a(){return t.getAnimations()[0]}
+// Båndet står stille, mens musen er over det, OG mens et præmievindue er åbent – så kortet bliver, hvor man klikkede
+var over=false,m=document.getElementById('pm');
+function opdater(){var x=a();if(!x)return;var aaben=m&&m.classList.contains('aaben');if(over||aaben)x.pause();else x.play()}
+w.addEventListener('pointerenter',function(){over=true;opdater()});
+w.addEventListener('pointerleave',function(){over=false;opdater()});
+if(m&&window.MutationObserver)new MutationObserver(opdater).observe(m,{attributes:true,attributeFilter:['class']});})();
+</script>
+<script src="samtykke.js" defer></script>
+</body>
+</html>

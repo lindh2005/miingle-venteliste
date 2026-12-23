@@ -64,11 +64,18 @@
     }
     var b = document.createElement('div');
     b.id = 'samtykke'; b.className = 'samtykke'; b.setAttribute('role', 'dialog'); b.setAttribute('aria-label', 'Cookies');
-    b.innerHTML = '<h2>Må vi måle vores annoncer?</h2>' +
-      '<p>Vi vil gerne bruge Meta Pixel (fra Facebook og Instagram) til at se, om vores annoncer får nye forældre på ventelisten. ' +
-      'Det sætter cookies og sender oplysninger om dit besøg til Meta. Vi bruger det kun, hvis du siger ja. ' +
-      '<a href="cookiepolitik.html">Læs mere</a></p>' +
-      '<div class="k"><button type="button" class="nej">Afvis</button><button type="button" class="ja">Accepter</button></div>';
+    // Engelsk på /en/ (venteliste.miingle.dk/en/ har <html lang="en">); cookiepolitikken findes kun på dansk
+    b.innerHTML = document.documentElement.lang === 'en'
+      ? '<h2>May we measure our ads?</h2>' +
+        '<p>We would like to use Meta Pixel (from Facebook and Instagram) to see whether our ads bring new parents to the waiting list. ' +
+        'It sets cookies and sends information about your visit to Meta. We only use it if you say yes. ' +
+        '<a href="/privacy-policy.html">Read more</a></p>' +
+        '<div class="k"><button type="button" class="nej">Decline</button><button type="button" class="ja">Accept</button></div>'
+      : '<h2>Må vi måle vores annoncer?</h2>' +
+        '<p>Vi vil gerne bruge Meta Pixel (fra Facebook og Instagram) til at se, om vores annoncer får nye forældre på ventelisten. ' +
+        'Det sætter cookies og sender oplysninger om dit besøg til Meta. Vi bruger det kun, hvis du siger ja. ' +
+        '<a href="/cookiepolitik.html">Læs mere</a></p>' +
+        '<div class="k"><button type="button" class="nej">Afvis</button><button type="button" class="ja">Accepter</button></div>';
     document.body.appendChild(b);
     b.querySelector('.ja').onclick = function () { gem('ja'); b.remove(); indlæsPixel(); };
     b.querySelector('.nej').onclick = function () {
